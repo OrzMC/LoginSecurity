@@ -71,7 +71,7 @@ dependencies {
     compileOnly("org.projectlombok:lombok:1.18.46")
     annotationProcessor("org.projectlombok:lombok:1.18.46")
     compileOnly("org.jetbrains:annotations:24.1.0")
-    compileOnly("org.apache.logging.log4j:log4j-core:2.25.3")
+    compileOnly("org.apache.logging.log4j:log4j-core:2.25.4")
 
     // Metrics
     implementation("org.bstats:bstats-bukkit:3.0.0")
@@ -80,11 +80,11 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testCompileOnly("io.papermc.paper:paper-api:${paperApiVersion}")
     testRuntimeOnly("io.papermc.paper:paper-api:${paperApiVersion}")
-    testCompileOnly("org.apache.logging.log4j:log4j-core:2.25.3")
-    testRuntimeOnly("org.apache.logging.log4j:log4j-core:2.25.3")
+    testCompileOnly("org.apache.logging.log4j:log4j-core:2.25.4")
+    testRuntimeOnly("org.apache.logging.log4j:log4j-core:2.25.4")
     testImplementation("com.google.code.gson:gson:2.10.1")
     testImplementation("com.google.guava:guava:32.1.3-jre")
-    testImplementation("org.apache.logging.log4j:log4j-api:2.25.3")
+    testImplementation("org.apache.logging.log4j:log4j-api:2.25.4")
     testCompileOnly("org.projectlombok:lombok:1.18.46")
     testAnnotationProcessor("org.projectlombok:lombok:1.18.46")
     testImplementation("org.mockito:mockito-core:4.11.0")
