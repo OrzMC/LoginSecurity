@@ -97,6 +97,10 @@ public class PlayerListener implements Listener {
 
         // Pre-load player to improve performance...
         final PlayerSession session = LoginSecurity.getSessionManager().preloadSession(event.getName(), event.getUniqueId());
+        if(event.getAddress() != null) {
+            // 与 ThreadingModule / LoginAction 的 IP 格式保持一致（InetAddress#toString，形如 /1.2.3.4）
+            session.setPreLoginIp(event.getAddress().toString());
+        }
 
         // Dis-allow joining if a differently-cased version of the same name is used.
         if(LoginSecurity.getConfiguration().isMatchUsernameExact() &&

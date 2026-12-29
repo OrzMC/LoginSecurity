@@ -58,8 +58,13 @@ public class GeneralModule extends Module<LoginSecurity> {
     private void setupUpdater() {
         final LoginSecurityConfig config = LoginSecurity.getConfiguration();
         if(config.isUpdaterEnabled()) {
-            this.updater = UpdaterFactory.provideBest(plugin, plugin.getInternalClassLoader())
-                .getUpdater(plugin);
+            try {
+                this.updater = UpdaterFactory.provideBest(plugin, plugin.getInternalClassLoader())
+                    .getUpdater(plugin);
+            } catch (RuntimeException | LinkageError e) {
+                logger().log(Level.INFO, "Updater disabled", e);
+                this.updater = null;
+            }
         } else {
             this.updater = null;
         }

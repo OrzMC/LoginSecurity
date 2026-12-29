@@ -20,6 +20,7 @@ import java.util.logging.Level;
 public class PlayerSession {
     private PlayerProfile profile;
     private AuthMode mode;
+    private String preLoginIp;
 
     protected PlayerSession(PlayerProfile profile, AuthMode mode) {
         this.profile = profile;
@@ -43,7 +44,13 @@ public class PlayerSession {
             throw new IllegalStateException("Can't save profile when not registered!");
         }
         LoginSecurity.getDatastore().getProfileRepository().update(profile, result -> {
-            if(!result.isSuccess()) LoginSecurity.getInstance().getLogger().log(Level.SEVERE, "Failed to save user profile", result.getError());
+            if(!result.isSuccess()) {
+                LoginSecurity.getInstance().getLogger().log(Level.SEVERE, "Failed to save user profile", result.getError());
+            } else {
+                if (preLoginIp != null && preLoginIp.equals(profile.getIpAddress())) {
+                    preLoginIp = null;
+                }
+            }
         });
     }
 
@@ -128,7 +135,19 @@ public class PlayerSession {
      * @return Player
      */
     public Player getPlayer() {
-        return Bukkit.getPlayer(profile.getLastName());
+        final String lastName = profile.getLastName();
+        if (lastName == null) {
+            return null;  // 防御：异步 AuthModeChangedEvent 时序竞争时 lastName 尚未设置
+        }
+        return Bukkit.getPlayer(lastName);
+    }
+
+    public String getPreLoginIp() {
+        return preLoginIp;
+    }
+
+    public void setPreLoginIp(String preLoginIp) {
+        this.preLoginIp = preLoginIp;
     }
 
     /**
