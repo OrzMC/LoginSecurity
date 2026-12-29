@@ -24,7 +24,7 @@ plugins {
 }
 
 group = "com.lenis0012.bukkit"
-version = "3.3.2-SNAPSHOT"
+version = "3.4.0"
 description = "LoginSecurity"
 
 java {
